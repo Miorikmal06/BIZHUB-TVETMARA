@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>Log Masuk — Usahawan BizHub TVETMARA LUMUT</title>
+<link rel="icon" type="image/png" href="logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet"/>
+</head>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --cream:#FFF8F0;
+  --cream2:#FFF2E4;
+  --cream3:#FDEBD0;
+  --gold:#C8860A;
+  --gold2:#E8A820;
+  --gold-light:#FDF0D5;
+  --gold-border:rgba(200,134,10,.25);
+  --text:#2D1F0E;
+  --text2:#6B4E2E;
+  --text3:#A07850;
+  --white:#FFFFFF;
+  --shadow:0 2px 14px rgba(120,80,20,.10);
+  --shadow2:0 8px 32px rgba(120,80,20,.16);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+html,body{height:100%;min-height:100svh;}
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  background:var(--cream);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+.page{
+  min-height:100svh;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+}
+@media(max-width:800px){.page{grid-template-columns:1fr;}}
+
+/* ── LEFT PANEL ── */
+.left{
+  background:linear-gradient(160deg,var(--text) 0%,#4A2E10 100%);
+  padding:52px 48px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;overflow:hidden;
+}
+.left-deco1{position:absolute;right:-80px;top:-80px;width:300px;height:300px;background:radial-gradient(circle,rgba(200,134,10,.18),transparent 70%);border-radius:50%;pointer-events:none;}
+.left-deco2{position:absolute;left:-60px;bottom:-60px;width:220px;height:220px;background:radial-gradient(circle,rgba(200,134,10,.10),transparent 70%);border-radius:50%;pointer-events:none;}
+@media(max-width:800px){.left{display:none;}}
+.left-brand{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.lb-ic{width:40px;height:40px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.lb-ic svg{width:20px;height:20px;}
+.lb-text{display:flex;flex-direction:column;}
+.lb-main{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:#fff;line-height:1;}
+.lb-sub{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,248,240,.4);}
+.left-mid{display:flex;flex-direction:column;gap:28px;position:relative;z-index:1;}
+.left-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(200,134,10,.15);border:1.5px solid rgba(200,134,10,.25);border-radius:24px;padding:6px 14px;margin-bottom:4px;width:fit-content;}
+.left-tag span{font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.04em;}
+.left-h{font-family:'Playfair Display',serif;font-size:clamp(30px,3.5vw,42px);font-weight:700;line-height:1.1;color:#fff;}
+.left-h em{font-style:italic;color:var(--gold);}
+.left-p{font-size:14px;font-weight:400;color:rgba(255,248,240,.45);line-height:1.7;max-width:300px;}
+.feat-list{display:flex;flex-direction:column;gap:0;border-top:1px solid rgba(255,255,255,.08);}
+.feat-item{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px;font-weight:500;color:rgba(255,248,240,.45);}
+.feat-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);flex-shrink:0;}
+.left-foot{font-size:11px;color:rgba(255,248,240,.15);font-weight:500;position:relative;z-index:1;}
+
+/* ── RIGHT PANEL ── */
+.right{
+  display:flex;align-items:center;justify-content:center;
+  padding:40px 24px;
+  background:var(--cream);
+  min-height:100svh;
+}
+.form-wrap{width:100%;max-width:380px;}
+.form-logo-mobile{display:none;align-items:center;gap:10px;margin-bottom:32px;text-decoration:none;}
+@media(max-width:800px){.form-logo-mobile{display:flex;}}
+.flm-ic{width:40px;height:40px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:12px;display:flex;align-items:center;justify-content:center;}
+.flm-ic svg{width:20px;height:20px;}
+.flm-text{display:flex;flex-direction:column;}
+.flm-main{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--text);}
+.flm-sub{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);}
+
+.form-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:20px;}
+.form-eyebrow-bar{width:20px;height:3px;background:var(--gold);border-radius:2px;}
+.form-eyebrow span{font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;}
+.form-title{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--text);margin-bottom:6px;}
+.form-sub{font-size:13px;font-weight:400;color:var(--text2);margin-bottom:36px;line-height:1.55;}
+
+.fld{display:flex;flex-direction:column;gap:7px;margin-bottom:16px;}
+.fld label{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);}
+.fld-wrap{position:relative;}
+.fld input{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:14px;font-weight:500;color:var(--text);
+  border:1.5px solid var(--cream3);
+  background:var(--white);
+  padding:14px 16px;
+  border-radius:12px;outline:none;width:100%;
+  transition:border-color .2s,box-shadow .2s;
+  -webkit-appearance:none;
+}
+.fld input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(200,134,10,.12);}
+.fld input::placeholder{color:rgba(160,120,80,.35);}
+.eye-btn{
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  background:none;border:none;cursor:pointer;
+  color:var(--text3);display:flex;align-items:center;padding:4px;
+  transition:color .2s;border-radius:8px;
+}
+.eye-btn:hover{color:var(--gold);}
+.err-msg{
+  display:none;align-items:center;gap:8px;
+  background:#FEF0F0;border:1.5px solid #FBBFBF;
+  border-radius:10px;padding:10px 12px;margin-top:6px;
+}
+.err-msg.show{display:flex;}
+.err-msg span{font-size:12px;font-weight:600;color:#C0392B;}
+
+.login-btn{
+  width:100%;
+  background:var(--gold);color:#fff;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:14px;font-weight:700;letter-spacing:.02em;
+  padding:16px;border:none;border-radius:12px;cursor:pointer;
+  margin-top:24px;
+  box-shadow:0 4px 18px rgba(200,134,10,.35);
+  transition:background .2s,transform .15s,box-shadow .2s;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  position:relative;overflow:hidden;
+}
+.login-btn:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(200,134,10,.4);}
+.login-btn.loading{opacity:.75;pointer-events:none;}
+.spin{display:none;width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.back-link{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  margin-top:18px;font-size:13px;font-weight:600;
+  color:var(--text3);text-decoration:none;
+  transition:color .2s;
+}
+.back-link:hover{color:var(--gold);}
+
+@keyframes shake{0%,100%{transform:none}20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+</style>
+</head>
+<body>
+<div class="page">
+  <!-- LEFT -->
+  <div class="left">
+    <div class="left-deco1"></div>
+    <div class="left-deco2"></div>
+    <a class="left-brand" href="index.html">
+      <div class="lb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+      <div class="lb-text">
+        <span class="lb-main">BizHub</span>
+        <span class="lb-sub">TVETMARA LUMUT</span>
+      </div>
+    </a>
+    <div class="left-mid">
+      <div>
+        <div class="left-tag"><span>✦ Panel Admin</span></div>
+        <h1 class="left-h">Kawalan<br/><em>Gerai</em><br/>Usahawan</h1>
+      </div>
+      <p class="left-p">Portal pengurusan eksklusif untuk pentadbir. Tambah, urus, dan padam gerai pelajar dengan mudah.</p>
+      <div class="feat-list">
+        <div class="feat-item"><div class="feat-dot"></div>Tambah gerai baru dengan maklumat lengkap</div>
+        <div class="feat-item"><div class="feat-dot"></div>Urus senarai ahli kumpulan setiap gerai</div>
+        <div class="feat-item"><div class="feat-dot"></div>Padam gerai yang telah tamat kontrak</div>
+        <div class="feat-item"><div class="feat-dot"></div>Semua perubahan dikemas kini serta-merta</div>
+      </div>
+    </div>
+    <div class="left-foot">© 2026 Usahawan BizHub · TVETMARA LUMUT</div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right">
+    <div class="form-wrap">
+      <a class="form-logo-mobile" href="index.html">
+        <div class="flm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <div class="flm-text">
+          <span class="flm-main">BizHub</span>
+          <span class="flm-sub">TVETMARA LUMUT</span>
+        </div>
+      </a>
+      <div class="form-eyebrow">
+        <div class="form-eyebrow-bar"></div>
+        <span>Log Masuk Admin</span>
+      </div>
+      <h2 class="form-title">Selamat Datang</h2>
+      <p class="form-sub">Masukkan kelayakan anda untuk mengakses panel pentadbiran.</p>
+
+      <div class="fld">
+        <label>Nama Pengguna</label>
+        <div class="fld-wrap">
+          <input type="text" id="uInput" placeholder="Nama pengguna anda" autocomplete="new-password" onkeydown="if(event.key==='Enter')doLogin()"/>
+        </div>
+      </div>
+
+      <div class="fld">
+        <label>Kata Laluan</label>
+        <div class="fld-wrap">
+          <input type="password" id="pInput" placeholder="Kata laluan" autocomplete="new-password" onkeydown="if(event.key==='Enter')doLogin()" style="padding-right:44px;"/>
+          <button class="eye-btn" onclick="toggleEye()" tabindex="-1">
+            <svg id="eyeIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <div class="err-msg" id="errMsg">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C0392B" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span id="errTxt">Nama pengguna atau kata laluan salah.</span>
+        </div>
+      </div>
+
+      <button class="login-btn" id="loginBtn" onclick="doLogin()">
+        <div class="spin" id="spin"></div>
+        <span id="btnTxt">Log Masuk</span>
+      </button>
+      <a class="back-link" href="index.html">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Kembali ke BizHub
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+function _d(s){return atob(s);}
+const _u=[
+  {u:_d('YWRtaW4x'),p:_d('MTIz')},
+  {u:_d('YWRtaW4y'),p:_d('MTIz')},
+  {u:_d('YWRtaW4z'),p:_d('MTIz')},
+  {u:_d('YWRtaW40'),p:_d('MTIz')}
+];
+
+function toggleEye(){
+  const inp=document.getElementById('pInput'),icon=document.getElementById('eyeIcon');
+  if(inp.type==='password'){
+    inp.type='text';
+    icon.innerHTML='<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>';
+  } else {
+    inp.type='password';
+    icon.innerHTML='<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+  }
+}
+
+function doLogin(){
+  const u=document.getElementById('uInput').value.trim();
+  const p=document.getElementById('pInput').value;
+  const err=document.getElementById('errMsg');
+  const btn=document.getElementById('loginBtn');
+  const spin=document.getElementById('spin');
+  const txt=document.getElementById('btnTxt');
+  err.classList.remove('show');
+  if(!u||!p){
+    document.getElementById('errTxt').textContent='Sila isi semua medan.';
+    err.classList.add('show');
+    return;
+  }
+  btn.classList.add('loading');
+  spin.style.display='inline-block';
+  txt.textContent='Mengesahkan...';
+  setTimeout(()=>{
+    const ok=_u.some(x=>x.u===u&&x.p===p);
+    if(ok){
+      sessionStorage.setItem('bh_admin','1');
+      sessionStorage.setItem('bh_user',u);
+      txt.textContent='Berjaya! Mengalihkan...';
+      setTimeout(()=>{window.location.href='admin.html';},600);
+    } else {
+      btn.classList.remove('loading');
+      spin.style.display='none';
+      txt.textContent='Log Masuk';
+      document.getElementById('errTxt').textContent='Nama pengguna atau kata laluan salah.';
+      err.classList.add('show');
+      const pi=document.getElementById('pInput');
+      pi.style.animation='none';pi.offsetHeight;pi.style.animation='shake .4s ease';
+    }
+  },900);
+}
+</script>
+</body>
+</html>

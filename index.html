@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>Usahawan BizHub — TVETMARA LUMUT</title>
+<link rel="icon" type="image/png" href="logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet"/>
+</head>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --cream:#FFF8F0;
+  --cream2:#FFF2E4;
+  --cream3:#FDEBD0;
+  --gold:#C8860A;
+  --gold2:#E8A820;
+  --gold-light:#FDF0D5;
+  --gold-border:rgba(200,134,10,.25);
+  --brown:#7A4E2D;
+  --text:#2D1F0E;
+  --text2:#6B4E2E;
+  --text3:#A07850;
+  --white:#FFFFFF;
+  --green:#1A8C4E;
+  --green-bg:#E8F7EF;
+  --shadow:0 2px 14px rgba(120,80,20,.10);
+  --shadow2:0 6px 28px rgba(120,80,20,.14);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --nav-h:68px;
+}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  background:var(--cream);
+  color:var(--text);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:var(--cream2);}
+::-webkit-scrollbar-thumb{background:var(--cream3);border-radius:10px;}
+
+/* ── NAV ── */
+#nav{
+  position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:700;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;
+  background:rgba(255,248,240,.95);
+  border-bottom:1.5px solid var(--cream3);
+  backdrop-filter:blur(16px);
+  transition:box-shadow .3s;
+}
+#nav.scrolled{box-shadow:0 2px 20px rgba(120,80,20,.10);}
+.nav-logo{display:flex;align-items:center;gap:11px;text-decoration:none;}
+.nav-logo-ic{width:40px;height:40px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.nav-logo-ic svg{width:20px;height:20px;}
+.nav-logo-text{display:flex;flex-direction:column;}
+.nav-logo-main{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--text);line-height:1.1;}
+.nav-logo-sub{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);}
+.nav-right{display:flex;align-items:center;gap:6px;}
+.nav-link{
+  font-size:12px;font-weight:600;letter-spacing:.02em;
+  color:var(--text2);text-decoration:none;
+  padding:8px 14px;border-radius:10px;
+  transition:background .2s,color .2s;
+}
+.nav-link:hover{background:var(--gold-light);color:var(--gold);}
+.nav-link.admin-btn{
+  background:var(--gold);color:#fff;
+  padding:8px 16px;border-radius:10px;
+  font-size:12px;font-weight:700;
+}
+.nav-link.admin-btn:hover{background:var(--gold2);color:#fff;}
+
+/* ── HERO ── */
+.hero{
+  min-height:100svh;
+  padding:calc(var(--nav-h) + 32px) 24px 48px;
+  background:linear-gradient(160deg,var(--cream) 0%,var(--cream2) 40%,#FDE8C0 100%);
+  position:relative;overflow:hidden;
+}
+.hero-deco1{position:absolute;right:-80px;top:-80px;width:320px;height:320px;background:radial-gradient(circle,rgba(200,134,10,.12),transparent 70%);border-radius:50%;pointer-events:none;}
+.hero-deco2{position:absolute;left:-60px;bottom:-60px;width:240px;height:240px;background:radial-gradient(circle,rgba(200,134,10,.08),transparent 70%);border-radius:50%;pointer-events:none;}
+.hero-deco3{position:absolute;right:20px;bottom:120px;width:160px;height:160px;background:radial-gradient(circle,rgba(26,140,78,.06),transparent 70%);border-radius:50%;pointer-events:none;}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(200,134,10,.12);border:1.5px solid rgba(200,134,10,.25);
+  border-radius:30px;padding:6px 14px;margin-bottom:18px;
+}
+.hero-tag span{font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.04em;}
+.hero-h{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(34px,8vw,52px);
+  font-weight:700;line-height:1.1;
+  color:var(--text);
+  margin-bottom:14px;
+}
+.hero-h em{font-style:italic;color:var(--gold);}
+.hero-p{
+  font-size:15px;font-weight:400;
+  color:var(--text2);line-height:1.65;
+  margin-bottom:28px;max-width:400px;
+}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px;}
+.btn-gold{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--gold);color:#fff;
+  font-size:13px;font-weight:700;letter-spacing:.02em;
+  padding:13px 22px;border-radius:12px;border:none;
+  text-decoration:none;cursor:pointer;
+  box-shadow:0 4px 18px rgba(200,134,10,.35);
+  transition:background .2s,transform .15s,box-shadow .2s;
+}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(200,134,10,.4);}
+.btn-outline{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--white);color:var(--gold);
+  font-size:13px;font-weight:700;
+  padding:13px 20px;border-radius:12px;
+  border:1.5px solid var(--gold);
+  text-decoration:none;cursor:pointer;
+  transition:background .2s,transform .15s;
+}
+.btn-outline:hover{background:var(--gold-light);transform:translateY(-2px);}
+.hero-stats{
+  display:flex;gap:0;
+  background:var(--white);border-radius:16px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  border:1.5px solid var(--cream3);
+  max-width:420px;
+}
+.h-stat{flex:1;padding:14px 10px;text-align:center;border-right:1.5px solid var(--cream3);}
+.h-stat:last-child{border-right:none;}
+.h-stat-n{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--gold);line-height:1;}
+.h-stat-l{font-size:10px;color:var(--text3);margin-top:3px;font-weight:600;line-height:1.3;}
+
+/* ── MARQUEE ── */
+.mq{overflow:hidden;background:var(--gold);padding:10px 0;}
+.mq-track{display:flex;white-space:nowrap;animation:mqScroll 28s linear infinite;}
+.mq-item{display:inline-flex;align-items:center;gap:14px;padding:0 18px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;}
+.mq-dot{width:4px;height:4px;background:rgba(255,255,255,.5);border-radius:50%;flex-shrink:0;}
+@keyframes mqScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── SECTION ── */
+.sec{padding:40px 24px;}
+.sec-white{background:var(--white);}
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:10px;}
+.sec-title-row{display:flex;align-items:center;gap:10px;}
+.sec-bar{width:5px;height:26px;background:var(--gold);border-radius:3px;flex-shrink:0;}
+.sec-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--text);}
+.sec-body{font-size:13px;color:var(--text2);line-height:1.65;margin-top:-8px;margin-bottom:20px;padding-left:15px;}
+.sec-link{font-size:12px;font-weight:700;color:var(--gold);text-decoration:none;}
+
+/* ── CHIPS ── */
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:20px;scrollbar-width:none;}
+.chips::-webkit-scrollbar{display:none;}
+.chip{
+  flex-shrink:0;padding:8px 16px;border-radius:24px;
+  font-size:12px;font-weight:700;
+  border:1.5px solid #E8D0B0;
+  background:var(--white);color:var(--text2);
+  cursor:pointer;transition:all .2s;
+}
+.chip:hover{border-color:var(--gold);color:var(--gold);}
+.chip.active{background:var(--gold);color:#fff;border-color:var(--gold);}
+
+/* ── LOADING ── */
+.loading-state{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 20px;gap:14px;}
+.loading-spinner{width:28px;height:28px;border:2.5px solid var(--cream3);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-txt{font-size:12px;font-weight:600;color:var(--text3);letter-spacing:.04em;}
+
+/* ── GERAI GRID ── */
+.gerai-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;}
+@media(max-width:680px){.gerai-grid{grid-template-columns:1fr;}}
+
+.g-card{
+  background:var(--white);border-radius:18px;overflow:hidden;
+  border:1.5px solid var(--cream3);
+  box-shadow:var(--shadow);
+  cursor:pointer;
+  transition:transform .2s var(--ease),box-shadow .2s;
+  position:relative;
+}
+.g-card:hover{transform:translateY(-4px);box-shadow:var(--shadow2);}
+.g-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--gold),var(--gold2));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .4s var(--ease);z-index:3;border-radius:3px 3px 0 0;
+}
+.g-card:hover::before{transform:scaleX(1);}
+.g-img-wrap{height:180px;overflow:hidden;position:relative;background:linear-gradient(135deg,var(--cream2),var(--cream3));flex-shrink:0;}
+.g-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease);}
+.g-card:hover .g-img-wrap img{transform:scale(1.05);}
+.g-img-ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;}
+.g-img-ph svg{opacity:.3;}
+.g-img-ph span{font-size:12px;font-weight:600;color:var(--text3);}
+.g-idx{position:absolute;top:12px;right:14px;z-index:4;font-family:'Playfair Display',serif;font-style:italic;font-size:26px;color:rgba(200,134,10,.2);font-weight:700;line-height:1;}
+.g-badge{
+  position:absolute;bottom:12px;left:12px;z-index:3;
+  background:var(--gold);color:#fff;
+  font-size:10px;font-weight:700;letter-spacing:.04em;
+  padding:5px 11px;border-radius:8px;
+}
+.g-body{padding:16px;}
+.g-name{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--text);margin-bottom:5px;line-height:1.2;}
+.g-desc{font-size:12px;color:var(--text2);line-height:1.65;margin-bottom:14px;}
+.g-foot{display:flex;align-items:center;gap:8px;border-top:1.5px solid var(--cream3);padding-top:14px;}
+.g-tel{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:7px;
+  background:var(--gold-light);color:var(--gold);
+  font-size:12px;font-weight:700;
+  padding:10px 12px;border-radius:10px;
+  border:1.5px solid rgba(200,134,10,.25);
+  text-decoration:none;
+  transition:background .2s,border-color .2s;
+}
+.g-tel:hover{background:var(--cream3);border-color:var(--gold);}
+.live{width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0;box-shadow:0 0 0 3px var(--green-bg);}
+.g-arr{
+  width:38px;height:38px;background:var(--cream);border-radius:10px;
+  border:1.5px solid var(--cream3);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:all .2s;
+}
+.g-card:hover .g-arr{background:var(--gold-light);border-color:var(--gold-border);}
+
+/* ── KEPIMPINAN ── */
+.lead-intro{font-size:13px;color:var(--text2);line-height:1.65;margin-bottom:22px;padding-left:15px;}
+.teacher-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;}
+@media(max-width:400px){.teacher-grid{grid-template-columns:1fr 1fr;}}
+.t-card{
+  background:var(--white);border-radius:16px;padding:18px 14px;
+  border:1.5px solid var(--cream3);
+  display:flex;flex-direction:column;gap:12px;
+  cursor:pointer;
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+  box-shadow:var(--shadow);
+}
+.t-card:hover{transform:translateY(-3px);box-shadow:var(--shadow2);border-color:var(--gold-border);}
+.t-card.prim{background:linear-gradient(135deg,var(--gold-light),#FDE8C0);border-color:rgba(200,134,10,.3);}
+.t-avatar{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.t-card:not(.prim) .t-avatar{background:linear-gradient(135deg,var(--cream3),#EDD8B8);}
+.t-pos{font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.06em;}
+.t-card:not(.prim) .t-pos{color:var(--text3);}
+.t-name{font-size:13px;font-weight:700;color:var(--text);line-height:1.3;}
+.t-card:not(.prim) .t-name{color:var(--text2);}
+.t-cta{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--gold);margin-top:auto;padding-top:10px;border-top:1.5px solid rgba(200,134,10,.15);opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;}
+.t-card:hover .t-cta{opacity:1;transform:none;}
+
+/* ── TEACHER MODAL ── */
+.ov{
+  position:fixed;inset:0;z-index:800;
+  background:rgba(45,31,14,.55);
+  backdrop-filter:blur(10px);
+  display:none;align-items:flex-end;justify-content:center;
+  padding:0;
+}
+.ov.open{display:flex;}
+@media(min-width:600px){.ov{align-items:center;padding:24px;}}
+
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes mIn{from{opacity:0;scale:.96;translate:0 16px}to{opacity:1;scale:1;translate:0 0}}
+
+.t-modal{
+  width:100%;max-width:500px;
+  background:var(--white);
+  border-radius:24px 24px 0 0;
+  overflow:hidden;
+  animation:slideUp .32s var(--ease);
+  max-height:90svh;overflow-y:auto;
+}
+@media(min-width:600px){.t-modal{border-radius:20px;animation:mIn .3s var(--ease);max-height:85vh;}}
+.t-modal-drag{width:40px;height:4px;background:var(--cream3);border-radius:2px;margin:14px auto 0;}
+@media(min-width:600px){.t-modal-drag{display:none;}}
+.t-modal-header{
+  background:linear-gradient(135deg,var(--cream2),var(--cream3));
+  padding:20px 24px;
+  display:flex;align-items:center;gap:16px;
+  border-bottom:1.5px solid var(--cream3);
+}
+.t-modal-av{width:70px;height:70px;border-radius:18px;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.t-modal-pos{font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px;}
+.t-modal-name{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--text);}
+.t-modal-body{padding:22px 24px 32px;}
+.t-modal-bio{font-size:14px;color:var(--text2);line-height:1.75;}
+.x-btn{
+  position:absolute;top:14px;right:14px;z-index:10;
+  width:34px;height:34px;
+  background:var(--cream2);border:1.5px solid var(--cream3);
+  border-radius:10px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;color:var(--text3);font-size:14px;
+  transition:all .2s;
+}
+.x-btn:hover{background:var(--gold);color:#fff;border-color:var(--gold);}
+
+/* ── GERAI MODAL ── */
+.gm-modal{
+  width:100%;max-width:640px;
+  background:var(--white);
+  border-radius:24px 24px 0 0;
+  overflow:hidden;
+  animation:slideUp .32s var(--ease);
+  max-height:90svh;overflow-y:auto;
+}
+@media(min-width:680px){.gm-modal{border-radius:20px;animation:mIn .3s var(--ease);max-height:88vh;}}
+.gm-drag{width:40px;height:4px;background:var(--cream3);border-radius:2px;margin:14px auto 0;}
+@media(min-width:680px){.gm-drag{display:none;}}
+.gm-img-top{height:220px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--cream2),var(--cream3));}
+.gm-img-top img{width:100%;height:100%;object-fit:cover;}
+.gm-img-top::after{content:'';position:absolute;bottom:0;left:0;right:0;height:50%;background:linear-gradient(transparent,rgba(255,248,240,.9));z-index:1;}
+.gm-img-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;}
+.gm-cat{position:absolute;bottom:14px;left:18px;z-index:2;background:var(--gold);color:#fff;font-size:11px;font-weight:700;padding:5px 13px;border-radius:10px;letter-spacing:.04em;}
+.gm-body{padding:20px 20px 40px;}
+.gm-name{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--text);margin-bottom:6px;line-height:1.15;}
+.gm-desc{font-size:13px;color:var(--text2);line-height:1.75;margin-bottom:24px;}
+.gm-sec-lbl{
+  font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--text3);padding-bottom:10px;
+  border-bottom:1.5px solid var(--cream3);margin-bottom:14px;
+  display:flex;align-items:center;gap:8px;
+}
+.gm-sec-lbl::before{content:'';width:16px;height:3px;background:var(--gold);border-radius:2px;flex-shrink:0;}
+.prod-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:28px;}
+.prod-item{aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--cream2);position:relative;cursor:pointer;border:1.5px solid var(--cream3);}
+.prod-item img{width:100%;height:100%;object-fit:cover;transition:transform .4s var(--ease);}
+.prod-item:hover img{transform:scale(1.06);}
+.prod-item-ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;}
+.prod-item-ph svg{opacity:.25;}
+.prod-item-ph span{font-size:10px;font-weight:600;color:var(--text3);text-align:center;padding:0 6px;}
+.prod-item-name{position:absolute;bottom:0;left:0;right:0;z-index:2;padding:20px 10px 8px;background:linear-gradient(transparent,rgba(45,31,14,.6));font-size:10px;font-weight:700;color:#fff;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;}
+.prod-item:hover .prod-item-name{opacity:1;transform:none;}
+.mb-list{display:flex;flex-direction:column;gap:1px;margin-bottom:28px;}
+.mb-row{
+  background:var(--cream);display:flex;align-items:center;gap:12px;
+  padding:12px 14px;border-radius:0;
+  border-bottom:1.5px solid var(--cream3);
+}
+.mb-row:first-child{border-radius:12px 12px 0 0;}
+.mb-row:last-child{border-radius:0 0 12px 12px;border-bottom:none;}
+.mb-av{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--cream3),#EDD8B8);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.mb-name{font-size:13px;font-weight:600;color:var(--text);flex:1;}
+.mb-role{font-size:10px;font-weight:700;color:var(--gold);background:var(--gold-light);border:1.5px solid rgba(200,134,10,.2);padding:4px 10px;border-radius:8px;}
+.gm-tel-btn{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  background:var(--gold);color:#fff;width:100%;
+  font-size:14px;font-weight:700;letter-spacing:.02em;
+  padding:17px;border:none;cursor:pointer;
+  border-radius:14px;
+  box-shadow:0 4px 18px rgba(200,134,10,.35);
+  text-decoration:none;
+  transition:background .2s,transform .15s;
+}
+.gm-tel-btn:hover{background:var(--gold2);transform:translateY(-2px);}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--text);
+  padding:32px 24px;
+}
+.ft{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+.ft-brand{font-family:'Playfair Display',serif;font-style:italic;font-size:15px;color:rgba(255,248,240,.5);}
+.ft-brand span{color:var(--gold);}
+.ft-links{display:flex;gap:24px;}
+.ft-links a{font-size:12px;font-weight:600;color:rgba(255,248,240,.25);text-decoration:none;transition:color .2s;}
+.ft-links a:hover{color:rgba(255,248,240,.6);}
+.ft-copy{font-size:11px;color:rgba(255,248,240,.15);font-weight:500;}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:24px;right:16px;left:16px;z-index:9999;
+  background:var(--white);border:1.5px solid var(--cream3);
+  border-left:4px solid var(--green);
+  color:var(--text2);font-size:13px;font-weight:600;
+  padding:14px 18px;border-radius:14px;
+  display:flex;align-items:center;gap:10px;
+  transform:translateY(80px);opacity:0;
+  transition:transform .3s var(--ease),opacity .3s;
+  pointer-events:none;
+  box-shadow:var(--shadow2);
+  max-width:480px;
+  margin:0 auto;
+}
+@media(min-width:500px){.toast{left:auto;right:24px;width:320px;}}
+.toast.show{transform:none;opacity:1;}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease;}
+.rv.in{opacity:1;transform:none;}
+.d1{transition-delay:.04s}.d2{transition-delay:.09s}.d3{transition-delay:.14s}.d4{transition-delay:.19s}.d5{transition-delay:.24s}
+
+/* ── MOBILE FIXES ── */
+@media(max-width:480px){
+  .hero-h{font-size:30px;}
+  .hero-p{font-size:14px;}
+  .g-name{font-size:17px;}
+  .sec-title{font-size:20px;}
+}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1A8C4E" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toastTxt"></span>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-ic">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    </div>
+    <div class="nav-logo-text">
+      <span class="nav-logo-main">BizHub</span>
+      <span class="nav-logo-sub">TVETMARA LUMUT</span>
+    </div>
+  </a>
+  <div class="nav-right">
+    <a class="nav-link" href="#gerai">Gerai</a>
+    <a class="nav-link" href="#kepimpinan">Kepimpinan</a>
+    <a class="nav-link admin-btn" href="login.html">Admin</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-deco1" aria-hidden="true"></div>
+  <div class="hero-deco2" aria-hidden="true"></div>
+  <div class="hero-deco3" aria-hidden="true"></div>
+  <div class="hero-tag">
+    <span>✦ Platform Usahawan Pelajar · 2026</span>
+  </div>
+  <h1 class="hero-h">
+    Gerai Usahawan<br/>
+    <em>TVETMARA Lumut</em>
+  </h1>
+  <p class="hero-p">Platform penghubung antara gerai usahawan pelajar TVETMARA LUMUT dengan pelanggan. Temui produk berkualiti hasil usaha pelajar kami.</p>
+  <div class="hero-btns">
+    <a href="#gerai" class="btn-gold">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      Terokai Gerai
+    </a>
+    <a href="#kepimpinan" class="btn-outline">Lihat Kepimpinan</a>
+  </div>
+  <div class="hero-stats">
+    <div class="h-stat">
+      <div class="h-stat-n" id="heroCount">—</div>
+      <div class="h-stat-l">Gerai<br/>Aktif</div>
+    </div>
+    <div class="h-stat">
+      <div class="h-stat-n">100%</div>
+      <div class="h-stat-l">Dikendalikan<br/>Pelajar</div>
+    </div>
+    <div class="h-stat">
+      <div class="h-stat-n">4.9</div>
+      <div class="h-stat-l">Indeks<br/>Kepuasan</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq">
+  <div class="mq-track" id="mqTrack">
+    <span class="mq-item">Usahawan BizHub <span class="mq-dot"></span></span>
+    <span class="mq-item">TVETMARA LUMUT <span class="mq-dot"></span></span>
+    <span class="mq-item">Sokong Usahawan Pelajar <span class="mq-dot"></span></span>
+    <span class="mq-item">Produk Tempatan Berkualiti <span class="mq-dot"></span></span>
+    <span class="mq-item">Usahawan BizHub <span class="mq-dot"></span></span>
+    <span class="mq-item">TVETMARA LUMUT <span class="mq-dot"></span></span>
+    <span class="mq-item">Sokong Usahawan Pelajar <span class="mq-dot"></span></span>
+    <span class="mq-item">Produk Tempatan Berkualiti <span class="mq-dot"></span></span>
+  </div>
+</div>
+
+<!-- GERAI SECTION -->
+<section class="sec" id="gerai">
+  <div class="sec-head rv">
+    <div class="sec-title-row">
+      <div class="sec-bar"></div>
+      <span class="sec-title">Gerai Pelajar</span>
+    </div>
+  </div>
+  <p class="sec-body rv">Klik mana-mana gerai untuk melihat profil penuh, gambar produk, senarai ahli kumpulan, dan maklumat hubungan.</p>
+  <div class="chips rv" id="filterChips">
+    <div class="chip active" data-cat="Semua">Semua</div>
+    <div class="chip" data-cat="Makanan Tradisional">Makanan</div>
+    <div class="chip" data-cat="Dessert">Dessert</div>
+    <div class="chip" data-cat="Minuman &amp; Jus Segar">Minuman</div>
+    <div class="chip" data-cat="Bakeri &amp; Pastri">Bakeri</div>
+    <div class="chip" data-cat="Katering &amp; Pesanan">Katering</div>
+    <div class="chip" data-cat="Lain-lain">Lain-lain</div>
+  </div>
+  <div class="gerai-grid" id="geraiGrid">
+    <div class="loading-state" style="grid-column:1/-1;">
+      <div class="loading-spinner"></div>
+      <div class="loading-txt">Memuatkan gerai...</div>
+    </div>
+  </div>
+</section>
+
+<!-- KEPIMPINAN -->
+<section class="sec sec-white" id="kepimpinan">
+  <div class="sec-head rv">
+    <div class="sec-title-row">
+      <div class="sec-bar"></div>
+      <span class="sec-title">Ahli Jawatan Kuasa</span>
+    </div>
+  </div>
+  <p class="lead-intro rv">Pentadbir dan tenaga pengajar yang memimpin program dengan dedikasi. Klik kad untuk profil penuh.</p>
+  <div class="teacher-grid rv">
+    <div class="t-card prim d1" onclick="openTeacher(0)">
+      <div class="t-avatar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+      <div>
+        <div class="t-pos">Pengerusi</div>
+        <div class="t-name">En. Ahmad Fadzil bin Rashid</div>
+      </div>
+      <div class="t-cta">Profil <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+    </div>
+    <div class="t-card d2" onclick="openTeacher(1)">
+      <div class="t-avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A07850" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+      <div>
+        <div class="t-pos">Tim. Pengerusi</div>
+        <div class="t-name">Pn. Siti Nurhaliza bt. Zainudin</div>
+      </div>
+      <div class="t-cta">Profil <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+    </div>
+    <div class="t-card d3" onclick="openTeacher(2)">
+      <div class="t-avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A07850" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+      <div>
+        <div class="t-pos">Setiausaha</div>
+        <div class="t-name">En. Mohd Hafiz bin Ismail</div>
+      </div>
+      <div class="t-cta">Profil <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+    </div>
+    <div class="t-card d4" onclick="openTeacher(3)">
+      <div class="t-avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A07850" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+      <div>
+        <div class="t-pos">Bendahari</div>
+        <div class="t-name">Pn. Rozita bt. Kamaruddin</div>
+      </div>
+      <div class="t-cta">Profil <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+    </div>
+    <div class="t-card d5" onclick="openTeacher(4)">
+      <div class="t-avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A07850" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+      <div>
+        <div class="t-pos">AJK</div>
+        <div class="t-name">Cik Nurul Ain bt. Hamdan</div>
+      </div>
+      <div class="t-cta">Profil <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft">
+    <div class="ft-brand">Usahawan <span>BizHub</span> · TVETMARA LUMUT</div>
+    <div class="ft-links"><a href="#gerai">Gerai</a><a href="#kepimpinan">Kepimpinan</a></div>
+    <div class="ft-copy">© 2026 Usahawan BizHub · TVETMARA LUMUT</div>
+  </div>
+</footer>
+
+<!-- TEACHER MODAL -->
+<div class="ov" id="teacherOv" onclick="closeTEv(event)">
+  <div class="t-modal" style="position:relative;">
+    <div class="t-modal-drag"></div>
+    <button class="x-btn" onclick="closeT()">✕</button>
+    <div class="t-modal-header">
+      <div class="t-modal-av">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <div>
+        <div class="t-modal-pos" id="tPos"></div>
+        <div class="t-modal-name" id="tName"></div>
+      </div>
+    </div>
+    <div class="t-modal-body">
+      <p class="t-modal-bio" id="tBio"></p>
+    </div>
+  </div>
+</div>
+
+<!-- GERAI MODAL -->
+<div class="ov" id="geraiOv" onclick="closeGEv(event)">
+  <div class="gm-modal" style="position:relative;">
+    <div class="gm-drag"></div>
+    <button class="x-btn" onclick="closeG()" style="top:20px;right:14px;">✕</button>
+    <div class="gm-img-top" id="gmImgTop"></div>
+    <div class="gm-body">
+      <div class="gm-name" id="gmName"></div>
+      <div class="gm-desc" id="gmDesc"></div>
+      <div class="gm-sec-lbl">Gambar Produk</div>
+      <div class="prod-gallery" id="gmGallery"></div>
+      <div class="gm-sec-lbl">Ahli Kumpulan</div>
+      <div class="mb-list" id="gmMembers"></div>
+      <a class="gm-tel-btn" id="gmTel" href="#">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.19 15a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span id="gmTelTxt"></span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- FIREBASE SDK -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, onSnapshot, orderBy, query } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey:            "AIzaSyBDmBh-vjg6EtYMPAdJMjIZlzleCiVBNPs",
+  authDomain:        "bizhub-e56a4.firebaseapp.com",
+  projectId:         "bizhub-e56a4",
+  storageBucket:     "bizhub-e56a4.firebasestorage.app",
+  messagingSenderId: "1042454362217",
+  appId:             "1:1042454362217:web:5d98f197ec1d795b76caf8"
+};
+
+const app = initializeApp(firebaseConfig);
+const db  = getFirestore(app);
+window._db = db;
+
+const q = query(collection(db, "shops"), orderBy("createdAt", "asc"));
+onSnapshot(q, (snap) => {
+  const shops = [];
+  snap.forEach(d => shops.push({ id: d.id, ...d.data() }));
+  window._SHOPS = shops;
+  renderGrid(shops);
+  updateMarquee(shops.map(s => s.name));
+}, (err) => {
+  console.error("Firestore error:", err);
+  document.getElementById('geraiGrid').innerHTML =
+    `<div class="loading-state" style="grid-column:1/-1;">
+       <div style="font-size:13px;color:#c0392b;font-weight:600;">Gagal memuatkan data. Semak Firebase config.</div>
+     </div>`;
+});
+
+function updateMarquee(names) {
+  if (!names.length) return;
+  const track = document.getElementById('mqTrack');
+  const items = [...names, ...names].map(n =>
+    `<span class="mq-item">${n} <span class="mq-dot"></span></span>`
+  ).join('');
+  track.innerHTML = items;
+}
+
+window.renderGrid = function(shops) {
+  document.getElementById('heroCount').textContent = shops.length;
+  const g = document.getElementById('geraiGrid');
+  if (!shops.length) {
+    g.innerHTML = `<div class="loading-state" style="grid-column:1/-1;"><div style="font-size:14px;color:var(--text3);font-weight:600;">Tiada gerai buat masa ini.</div></div>`;
+    return;
+  }
+  g.innerHTML = shops.map((d, i) => `
+    <div class="g-card rv d${(i%3)+1}" onclick="openGerai('${d.id}')">
+      <div class="g-img-wrap">
+        ${d.img
+          ? `<img src="${d.img}" alt="${d.name}" loading="lazy"/>`
+          : `<div class="g-img-ph"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="rgba(160,120,80,.3)" stroke-width="1.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>${d.cat}</span></div>`}
+        <div class="g-idx">0${i+1}</div>
+        <div class="g-badge">${d.cat}</div>
+      </div>
+      <div class="g-body">
+        <div class="g-name">${d.name}</div>
+        <div class="g-desc">${d.desc || '—'}</div>
+        <div class="g-foot">
+          <a class="g-tel" href="${d.href}" onclick="event.stopPropagation()">
+            <div class="live"></div>${d.tel}
+          </a>
+          <div class="g-arr">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A07850" stroke-width="2" stroke-linecap="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>`).join('');
+  document.querySelectorAll('.g-card.rv').forEach(el => io.observe(el));
+};
+</script>
+
+<script>
+const TEACHERS=[
+  {pos:'Pengerusi',name:'En. Ahmad Fadzil bin Rashid',bio:'Bertanggungjawab memimpin dan mengurus keseluruhan program Usahawan BizHub TVETMARA LUMUT. Berpengalaman lebih 15 tahun dalam bidang keusahawanan dan pendidikan teknikal.'},
+  {pos:'Timbalan Pengerusi',name:'Pn. Siti Nurhaliza bt. Zainudin',bio:'Membantu pengerusi dalam merancang dan melaksanakan program keusahawanan pelajar. Pakar dalam pembangunan kurikulum keusahawanan.'},
+  {pos:'Setiausaha',name:'En. Mohd Hafiz bin Ismail',bio:'Menguruskan hal ehwal pentadbiran program termasuk pendaftaran gerai, penyelarasan aktiviti harian, dan dokumentasi rasmi.'},
+  {pos:'Bendahari',name:'Pn. Rozita bt. Kamaruddin',bio:'Bertanggungjawab menguruskan kewangan program, pemantauan aliran tunai gerai pelajar, serta memastikan rekod kewangan diselenggara dengan telus.'},
+  {pos:'Ahli Jawatan Kuasa',name:'Cik Nurul Ain bt. Hamdan',bio:'Membantu pelaksanaan aktiviti program, hubungan pelajar, dan memastikan setiap gerai mendapat sokongan serta bimbingan yang diperlukan.'},
+];
+
+/* FILTER CHIPS */
+let activeFilter = 'Semua';
+document.getElementById('filterChips').addEventListener('click', (e) => {
+  const chip = e.target.closest('.chip');
+  if (!chip) return;
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  chip.classList.add('active');
+  activeFilter = chip.dataset.cat;
+  const shops = window._SHOPS || [];
+  const filtered = activeFilter === 'Semua' ? shops : shops.filter(s => s.cat === activeFilter);
+  if (window.renderGrid) window.renderGrid(filtered);
+});
+
+function openTeacher(i){
+  const t=TEACHERS[i];
+  document.getElementById('tPos').textContent=t.pos;
+  document.getElementById('tName').textContent=t.name;
+  document.getElementById('tBio').textContent=t.bio;
+  document.getElementById('teacherOv').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeT(){document.getElementById('teacherOv').classList.remove('open');document.body.style.overflow='';}
+function closeTEv(e){if(e.target.id==='teacherOv')closeT();}
+
+function openGerai(id){
+  const shops = window._SHOPS || [];
+  const d = shops.find(x => x.id === id);
+  if(!d) return;
+  document.getElementById('gmImgTop').innerHTML = d.img
+    ? `<img src="${d.img}" alt="${d.name}"/><div class="gm-cat">${d.cat}</div>`
+    : `<div class="gm-img-ph"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(160,120,80,.25)" stroke-width="1"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><div class="gm-cat">${d.cat}</div>`;
+  document.getElementById('gmName').textContent = d.name;
+  document.getElementById('gmDesc').textContent = d.desc || '—';
+  const gallery = document.getElementById('gmGallery');
+  if(d.products && d.products.length){
+    gallery.innerHTML = d.products.map(p => `
+      <div class="prod-item">
+        ${p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy"/>` : `<div class="prod-item-ph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(160,120,80,.3)" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>${p.name}</span></div>`}
+        <div class="prod-item-name">${p.name}</div>
+      </div>`).join('');
+  } else {
+    gallery.innerHTML = '<div style="grid-column:1/-1;padding:24px;text-align:center;font-size:13px;color:var(--text3);font-weight:500;">Tiada gambar produk.</div>';
+  }
+  document.getElementById('gmMembers').innerHTML = d.members?.length
+    ? d.members.map(m => `
+      <div class="mb-row">
+        <div class="mb-av"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A07850" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <div class="mb-name">${m.n||m.name}</div>
+        <div class="mb-role">${m.r||m.role||'Ahli'}</div>
+      </div>`).join('')
+    : '<div class="mb-row"><div class="mb-name" style="color:var(--text3);">Tiada ahli didaftarkan.</div></div>';
+  document.getElementById('gmTel').href = d.href;
+  document.getElementById('gmTelTxt').textContent = `Hubungi — ${d.tel}`;
+  document.getElementById('geraiOv').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeG(){document.getElementById('geraiOv').classList.remove('open');document.body.style.overflow='';}
+function closeGEv(e){if(e.target.id==='geraiOv')closeG();}
+
+/* SCROLL NAV */
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>50));
+
+/* REVEAL */
+const io = new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:.07});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
